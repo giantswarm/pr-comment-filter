@@ -48,11 +48,6 @@ var (
 	kubeClient   kubernetes.Interface
 
 	allowedBots allowedbots.Allowlist
-
-	// Pipeline-specific fallback namespaces for pipelines that live in non-standard namespaces
-	pipelineFallbackNamespaces = map[string]string{
-		"generate-mc": "mc-bootstrap",
-	}
 )
 
 type ChangedFiles struct {
@@ -444,14 +439,8 @@ func getPipeline(ctx context.Context, pipelineName string, userProvidedNamespace
 		}
 	}
 
-	// Build list of namespaces to search: repo namespace, default namespace, and pipeline-specific fallback
-	namespacesToSearch := []string{repoNamespace, defaultNamespace}
-	if fallbackNs, ok := pipelineFallbackNamespaces[pipelineName]; ok {
-		namespacesToSearch = append(namespacesToSearch, fallbackNs)
-	}
-
-	// Check if a pipeline exists in namespaces in order
-	for _, namespace := range namespacesToSearch {
+	// Check if a pipeline exists in the repo namespace, then the default namespace
+	for _, namespace := range []string{repoNamespace, defaultNamespace} {
 		if namespace == "" {
 			continue
 		}

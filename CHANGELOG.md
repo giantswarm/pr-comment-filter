@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Remove the `generate-mc` fallback to the `mc-bootstrap` namespace; mc-bootstrap is retired.
+
 ## [0.12.0] - 2026-10-21
 
 ### Added
