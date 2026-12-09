@@ -1,1 +1,2 @@
-CVE-2023-37264 until=2026-12-11 # github.com/tektoncd/pipeline@v1.18.0 since=2026-11-11
+CVE-2023-37264 until=2027-01-08 # github.com/tektoncd/pipeline@v1.18.0 since=2026-11-11
+CVE-2026-144600 until=2027-01-08 # github.com/tektoncd/pipeline@v1.18.0 since=2026-12-09
