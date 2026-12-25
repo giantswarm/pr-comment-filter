@@ -3,7 +3,7 @@ module pr-comment-filter
 go 1.27.3
 
 require (
-	github.com/google/go-github/v93 v93.0.0
+	github.com/google/go-github/v94 v94.0.0
 	github.com/tektoncd/pipeline v1.20.0
 	k8s.io/api v0.38.0
 	k8s.io/apimachinery v0.38.0
